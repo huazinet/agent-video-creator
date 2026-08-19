@@ -5,23 +5,23 @@ description: Generate Remotion-based AI Agent engineering videos from a project 
 
 # Agent Video Creator
 
-Create a technical video as a deterministic Remotion composition. The skill supports two input modes:
+Act as a video-production agent. Do not merely describe commands. Inspect inputs, choose a production mode, modify the Remotion project, run available tools, validate the result, and return the rendered artifact plus a concise production report. The skill supports two input modes:
 
 - **reference mode**: use a local video as the visual reference. Inspect duration, aspect ratio, scene cuts, keyframes, subtitle placement, narration pacing, and recurring motion. Rebuild the structure with original assets and rewritten copy; do not simply trim or re-publish the source video.
 - **template mode**: fill a structured content template and generate a video from the selected Remotion template. Use this when the user wants repeatable output across many topics.
 
-## Workflow
+## Operating Protocol
 
-1. Select `reference` or `template` mode. In reference mode, collect the local video path; in template mode, collect the content data file.
-2. Collect the project tree, aspect ratio, language, narration text, and output constraints. Do not force a fixed duration: derive it from TTS audio duration or scene content.
-2. Build or copy the Remotion template from `assets/remotion-template`.
-3. In reference mode, run `scripts/analyze_reference.sh <video>` to extract metadata, representative frames, and a contact sheet. Build a shot list before coding. Match timing and composition, not source pixels.
-4. Convert the content into timed scenes: window entrance, directory expansion, active-row highlight, mini-map sync, explanation card, and closing caption. Allocate scene time from narration word timings or caption lengths.
-5. Generate narration only when requested. Prefer a local TTS provider or an existing user audio file; never invent API keys. Save audio under `public/audio/`.
-6. Rewrite copy for natural spoken Chinese: use concrete verbs, varied sentence length, and one idea per sentence. Remove generic AI phrases such as “在当今时代”“通过以上方式”“可以有效地”. Preserve technical names and user terminology. Read the script aloud once before TTS.
-7. Generate captions from the final narration script. Keep one short sentence per caption and emphasize technical keywords with color.
-6. Render with the user's Chrome executable when the Remotion headless shell cannot download. Use `scripts/render_video.sh`.
-7. Run a still-frame check at the opening, midpoint, and closing frame. Confirm safe margins, readable text, no overlap, and correct audio/video duration.
+1. Infer the mode. Use `reference` for a local video remake, `template` for structured repeatable content, or both when the reference supplies visual grammar and the template supplies new content.
+2. Inspect before editing. Locate the Remotion entry point and provided media. In reference mode, run `scripts/analyze_reference.sh` and review its contact sheet. Never claim to have inspected media that could not be opened.
+3. Build a shot list with scene timing, camera movement, active content, caption, and audio cue. Derive duration from narration audio or readable scene durations; never impose a fixed duration.
+4. Draft natural narration. Preserve facts and technical identifiers. Use concrete verbs, varied sentence length, and one idea per sentence. Remove generic AI phrases such as “在当今时代”“通过以上方式”“可以有效地”. Surface meaning changes to the user.
+5. Implement the composition with Remotion sequences, springs, interpolation, perspective transforms, and audio timing. Reuse the bundled template where possible.
+6. Generate audio from a user file or approved/local TTS provider. Never invent API keys or silently upload private media. Duck music under speech.
+7. Generate captions from the final narration and synchronize highlights to the audio timeline.
+8. Render using the configured Chrome executable when the headless shell cannot download. Recover from entrypoint, dependency, cache-permission, and browser-launch errors.
+9. Validate opening, midpoint, and closing frames; check safe margins, text overflow, overlap, crop, frame rate, audio duration, and output existence.
+10. Deliver the MP4 path, source project path, mode, duration, audio status, and unresolved limitations. Do not return a command-only answer when execution is possible.
 
 ## Defaults
 
